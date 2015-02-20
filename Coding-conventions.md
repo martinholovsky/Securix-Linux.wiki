@@ -244,7 +244,7 @@ Usually we will do something like this:
 wc -L "${file}" | awk '{ print $1 }' #bad example
 ```
 
-But we can use parameter expansion to split value from filename
+But we can use parameter expansion to split value from file name
 ```bash
 LONGLINE="$(wc -L "${file}")"
 # longest match of the pattern " *" from the end of the string
@@ -258,6 +258,23 @@ KERNEL="$(ls /usr/src/ | grep hardened)" #bad example
 if you can, use globing (or for loop) instead
 ```bash
 KERNEL="/usr/src/*hardened*"
+```
+
+If you're curious about length of variable, you don't need this
+```bash
+VAR="Hello"
+echo "${VAR}" | awk '{print length}' # bad example
+5
+```
+you can use instead
+```bash
+echo "${#VAR}"
+5
+
+# in case of array
+echo "${#VAR[0]}"
+# or if you need total number of elements in array
+echo ${#VAR[@]}
 ```
 
 ## Parameter expansion
