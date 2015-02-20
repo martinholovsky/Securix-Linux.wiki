@@ -232,12 +232,12 @@ Try to avoid usage of external commands where it is not necessary (grep, awk, cu
 Usally it is much faster to use built-in function, than executing external commands, especially if operation is performed upon variable (not file).
 
 
-We don't need to use `VARIABLE="$(cat /path/to/file)"` when we want to set variable from file. Instead of this we can source file to variable directly.  
+- We don't need to use `VARIABLE="$(cat /path/to/file)"` when we want to set variable from file. Instead of this we can source file to variable directly.  
 ```bash
 VARIABLE="$(</path/to/file)"
 ```
 
-When we would like to get length of longest line in one file via `wc -L $file`, but it will produce output in format `$number $file`  
+- When we would like to get length of longest line in one file via `wc -L $file`, but it will produce output in format `$number $file`  
 
 Usually we will do something like this:
 ```bash
@@ -251,30 +251,31 @@ LONGLINE="$(wc -L "${file}")"
 LONGLINE="${LONGLINE%% *}"
 ```
 
-If it will work for you, don't use `ls | grep`  
+- If it will work for you, don't use `ls | grep`  
 ```bash
 KERNEL="$(ls /usr/src/ | grep hardened)" #bad example
 ```
-if you can, use globing (or for loop) instead
+use globing (or for loop) instead
 ```bash
 KERNEL="/usr/src/*hardened*"
 ```
 
-If you're curious about length of variable, you don't need this
+- If you're curious about length of variable, you don't need this
 ```bash
 VAR="Hello"
 echo "${VAR}" | awk '{print length}' # bad example
 5
 ```
-you can use instead
+you can use instead:
 ```bash
 echo "${#VAR}"
 5
-
+```
+```bash
 # in case of array
 echo "${#VAR[0]}"
 # or if you need total number of elements in array
-echo ${#VAR[@]}
+echo "${#VAR[@]}"
 ```
 
 ## Parameter expansion
