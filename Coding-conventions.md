@@ -171,7 +171,7 @@ fi
 # [[ is used only for string pattern match
 
 if [[ "${VARIABLE}" = "*Available*" ]]; then
-    f_msg info "Variable start with \"A\""
+    f_msg info "Variable contain string \"Available\""
 fi
 ```
 
