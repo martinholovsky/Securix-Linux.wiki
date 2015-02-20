@@ -6,6 +6,8 @@ In that case code will stay clear and well readable even after years.
 
 Make secure, well readable code, with focus on performance.
 
+<sub>_"Complexity is your enemy. Any fool can make something complicated. It is hard to make something simple."_  
+-- Richard Branson (inspiration: Woody Guthrie)</sub>
 
 ## Bash script template
 Bash scripts should contain this header
