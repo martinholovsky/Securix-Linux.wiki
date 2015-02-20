@@ -127,7 +127,6 @@ e.g. `${VARIABLE}/foobar`, `${VARAIBLE##*/}`, `${VARIABLE^^}`, `${VARIABLE[0]}`
 
 The only exception when you don't need to follow this is when it is expected that variable contain multiple values used as arguments, in `for` loops, etc.
 
-
 ## Arithmetic operations
 For the readability you don't need to use curly braces
 ```bash
@@ -299,6 +298,37 @@ FILE="/aaa/bbb/ccc.tgz"
 FILEPATH="${FILE%/*}" # will produce /aaa/bbb
 FILENAME="${FILE##*/}" # will produce ccc.tgz
 FILEEXTENSION="${FILE##*.}" # will produce tgz
+```
+
+Indirect expansion (alternative to eval)
+```bash
+${!VARIABLE}
+```
+
+If VARIABLE is unset or null, the expansion of "/path/to/file" is substituted
+```bash
+${VARIABLE:-"/path/to/file"}
+```
+This is referred to as Substring Expansion. It expands to up to _length_ characters of the value of _parameter_ starting at the character specified by _offset_. If _offset_ evaluates to a number less than zero, the value is used as an _offset_ in characters from the end of the value of _parameter_.
+```bash
+# ${parameter:offset:length}
+string=01234567890abcdefgh
+$ echo ${string:7}
+7890abcdefgh
+$ echo ${string:7:0}
+
+$ echo ${string:7:2}
+78
+$ echo ${string:7:-2}
+7890abcdef
+$ echo ${string: -7}
+bcdefgh
+$ echo ${string: -7:0}
+
+$ echo ${string: -7:2}
+bc
+$ echo ${string: -7:-2}
+bcdef
 ```
 
 **Case modification**
