@@ -17,7 +17,7 @@ Bash scripts must contain this header
 #: title: Script title
 #: file: /file/path
 #: desc: Description of script function
-#: author: First and Last name
+#: author: First and Last name, mail address
 #
 #
 # This program is free software: you can redistribute it and/or modify
