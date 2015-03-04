@@ -4,15 +4,15 @@ Securix BASH coding conventions
 First of all I really appreciate any contribution to Securix via Github, but because all of us have slightly different conventions when coding in BASH, please follow this guide.  
 In that case code will stay clear and well readable even after years.
 
-Make secure, well readable code, with focus on performance.
+Make secure, well readable code, with focus on security and performance.
 
 <sub>_"Complexity is your enemy. Any fool can make something complicated. It is hard to make something simple."_  
 -- Richard Branson (inspiration: Woody Guthrie)</sub>
 
 ## Bash script template
-Bash scripts should contain this header
+Bash scripts must contain this header
 ```bash
-#!/bin/bash
+#!/usr/bin/env bash
 
 #: title: Script title
 #: file: /file/path
@@ -36,11 +36,11 @@ Bash scripts should contain this header
 ```
 
 ## Error Trap
-Where possible please use error trap at the beginning of script.
+Where it is a must, where "failure is not an option", please use error trap at the beginning of script.
 
 ```bash
 # end script in case of error
-# exception: if statement, until and while loop, logical AND (&&) or OR (||)
+# exception: subshell, if statement, until and while loop, logical AND (&&) or OR (||)
 # trap also those exit signals: 1/HUP, 2/INT, 3/QUIT, 15/TERM, ERR
 
 trap exit_on_error 1 2 3 15 ERR
@@ -51,6 +51,7 @@ exit_on_error() {
   exit "${exit_status}"
 }
 ```
+Please consider usage of traps with following [guide from Greg](http://mywiki.wooledge.org/BashFAQ/105).
 
 You can also source error trap from `/usr/sbin/securix-functions` definition.
 
@@ -68,21 +69,20 @@ fi
 ## Overview
 - use 4 spaces Tab length
 - One of the often used function is `f_msg` which colorize message based on its severity (info, warn, error), `$1` is level `$2` is text
-- Cron scripts shouldn't use `f_msg` because output is forwarded to log and not to screen  
+- Cron scripts shouldn't use `f_msg` because output is forwarded to screen and not to log daemon  
 example: `f_msg error "Cant find XXX"` - will print "Cant find XXX" in red color
 - Shared functions are defined in file `/usr/sbin/securix-functions`. Please be familiar with them so you don’t need to reinvent-the-wheel
 
 Always properly test your code in all possible situations (does file/directory exist? what if variable is empty? ...) before contributing.
 
 ## Variables
-- A variable name must be any sequence of characters not containing `:`, `#`, `=`, `-`, `%` or leading or trailing whitespace  
-- Use only letters, numbers and underscores to avoid further issues  
+- Variable name must contain only letters, numbers and underscores to avoid further issues  
 - Variable names are case-sensitive
 - Variable names "should" be lower-case (to avoid conflict with internal bash variables), but for readability we are not following that
 
 Variables defined in `/etc/securix/securix.conf` starts with `SX_*` (SX_VARIABLE)
 
-String variable must be enclosed in double-quotation mark, even if it is one word
+Variable value must be enclosed in double-quotation mark, even if it is one word
 ```bash
 VARIABLE="string"
 ```
@@ -91,7 +91,7 @@ Same for integer value
 VARIABLE="123"
 ```
 
-Same for execution (even for variable inside)
+Same for execution (even for variable inside subshell)
 ```bash
 VARIABLE="$(echo "${MAILHOST}" | cut -d' ' -f3)"
 ```
@@ -101,7 +101,7 @@ Variable used inside quotation mark must be always enclosed by curly braces
 echo "My name is ${USERNAME}"
 ```
 
-When you're executing command inside script, do not use backquotes, but brackets
+When you're executing command inside script, do not use back-quotes, but brackets
 ```bash
 VAR="$(echo "${OUTPUT}" | awk '{ print $2 }')"
 ```
@@ -122,8 +122,8 @@ fi
 
 **Main reasons to follow this**
 - variable could contain internal field separator and test will fail (e.g. `VARIABLE="aaa bbb"`).
-- in case of variable or parameter expansion, case modification or work with fields and arrays you need to use curly braces anyway, so it's better to have convention everywhere the same  
-e.g. `${VARIABLE}/foobar`, `${VARAIBLE##*/}`, `${VARIABLE^^}`, `${VARIABLE[0]}`
+- in case of variable or parameter expansion, case modification or work with fields and arrays you need to use curly braces anyway, so it's better to have same convention everywhere  
+e.g. `${VARIABLE}/foobar`, `${VARIABLE##*/}`, `${VARIABLE^^}`, `${VARIABLE[0]}`
 
 The only exception when you don't need to follow this is when it is expected that variable contain multiple values used as arguments, in `for` loops, etc.
 
@@ -228,7 +228,7 @@ esac
 ```
 ## External commands
 Try to avoid usage of external commands where it is not necessary (grep, awk, cut, cat, sed, ...).
-Usally it is much faster to use built-in function, than executing external commands, especially if operation is performed upon variable (not file).
+Usually it is much faster to use built-in functions, other than executing external commands, especially if operation is performed upon variable (not file).
 
 
 - We don't need to use `VARIABLE="$(cat /path/to/file)"` when we want to set variable from file. Instead of this we can source file to variable directly.  
@@ -349,7 +349,7 @@ More information here [http://wiki.bash-hackers.org/syntax/pe](http://wiki.bash-
 
 ## this is the end...
 
-To explore more, please read great site [wiki.bash-hackers.org](http://wiki.bash-hackers.org)  
+To explore more, please read great site [wiki.bash-hackers.org](http://wiki.bash-hackers.org) and if you're looking for more than that read excellent [Greg's wiki and BASH Guide](http://mywiki.wooledge.org/FullBashGuide)  
 For syntax check and code analysis use [ShellCheck website](http://www.shellcheck.net/)  
 
 ...and here are few code editors which we can recommend (open-source)  
