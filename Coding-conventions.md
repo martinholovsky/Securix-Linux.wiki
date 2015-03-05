@@ -51,7 +51,7 @@ exit_on_error() {
   exit "${exit_status}"
 }
 ```
-Please consider usage of traps with following [guide from Greg](http://mywiki.wooledge.org/BashFAQ/105).
+Please consider usage of traps with following [guide from Greg](http://mywiki.wooledge.org/BashFAQ/105) as well as with [Bash: Error handling](http://fvue.nl/wiki/Bash:_Error_handling).
 
 You can also source error trap from `/usr/sbin/securix-functions` definition.
 
